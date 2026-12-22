@@ -256,9 +256,115 @@ section.block{padding:84px 0}
 }
 .pain h3{font-size:1.65rem;font-weight:600}
 .pain p{margin:0;color:var(--ink-2)}
+.pain-cost strong{color:var(--ink)}
+.pain-fix{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.pain-fix-label{
+  display:block;font-size:.78rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--sage);margin-bottom:4px;
+}
 @media (max-width:760px){
   .pain{grid-template-columns:52px 1fr;gap:16px}
-  .pain p{grid-column:2}
+  .pain-body{grid-column:2}
+}
+
+/* Demo preview */
+.demo{background:var(--surface);border-block:1px solid var(--line)}
+.demo-frame{
+  border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  background:var(--bg);box-shadow:var(--shadow);
+}
+.demo-bar{
+  display:flex;align-items:center;gap:14px;padding:12px 18px;
+  background:var(--surface-2);border-bottom:1px solid var(--line);
+}
+.demo-dots{display:flex;gap:7px;flex:none}
+.demo-dots span{width:11px;height:11px;border-radius:50%;background:var(--brass-2)}
+.demo-dots span:nth-child(2){background:var(--sage)}
+.demo-dots span:nth-child(3){background:var(--line)}
+.demo-url{
+  flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:6px 16px;font-size:.9rem;color:var(--muted);text-align:center;
+}
+.demo-sample-tag{
+  flex:none;font-size:.75rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--brass);
+}
+.demo-body{display:grid;grid-template-columns:218px 1fr}
+.demo-side{background:var(--walnut);color:#f3e9d7;padding:26px 20px}
+.demo-side-brand{
+  font-family:"Cormorant Garamond", Georgia, serif;
+  font-size:1.5rem;font-weight:700;line-height:1.1;
+}
+.demo-side-brand small{
+  display:block;font-family:"Source Sans 3", system-ui, sans-serif;
+  font-size:.68rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--brass-2);margin-top:5px;
+}
+.demo-nav{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:4px}
+.demo-nav li{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 12px;border-radius:10px;font-size:.95rem;color:#e8dcc6;
+}
+.demo-nav li.active{background:var(--brass);color:#fffaf1;font-weight:700}
+.demo-nav .count{
+  font-size:.78rem;font-weight:700;background:rgba(243,233,215,.18);
+  border-radius:999px;padding:1px 8px;
+}
+.demo-side-note{margin:26px 0 0;font-size:.85rem;line-height:1.5;color:#cbb894}
+.demo-main{padding:28px}
+.demo-main-head{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
+  gap:12px;margin-bottom:20px;
+}
+.demo-main-head h3{font-size:1.9rem;font-weight:600}
+.demo-main-head p{margin:6px 0 0;color:var(--muted);font-size:.96rem;max-width:34em}
+.demo-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.demo-row{
+  display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:start;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;
+}
+.demo-piece{
+  font-family:"Cormorant Garamond", Georgia, serif;
+  font-size:1.32rem;font-weight:700;line-height:1.2;
+}
+.demo-meta{font-size:.84rem;color:var(--muted);margin-top:2px}
+.demo-detail{grid-column:1;color:var(--ink-2);font-size:.96rem;margin:0}
+.demo-detail strong{color:var(--ink)}
+.status{
+  grid-row:1;grid-column:2;justify-self:end;white-space:nowrap;
+  font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;
+  background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);
+}
+.status-new{background:var(--brass);border-color:var(--brass);color:#fffaf1}
+.status-approval{background:var(--sage-bg);border-color:transparent;color:var(--sage)}
+.status-hold{background:var(--surface-2);border-color:var(--brass-2);color:var(--brass)}
+.status-sold{background:var(--walnut);border-color:var(--walnut);color:#f3e9d7}
+@media (prefers-color-scheme: dark){
+  .status-new{color:var(--accent-ink)}
+  .status-sold{background:var(--brass);border-color:var(--brass);color:var(--accent-ink)}
+}
+.demo-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:18px;margin-top:26px;
+}
+.demo-caption{margin:0;color:var(--muted);font-size:.95rem;max-width:38em}
+.demo-caption strong{color:var(--ink-2)}
+.demo-actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:820px){
+  .demo-body{grid-template-columns:1fr}
+  .demo-side{padding:18px 20px}
+  .demo-nav{display:flex;flex-wrap:wrap;margin-top:16px}
+  .demo-nav li{padding:6px 12px}
+  .demo-side-note{display:none}
+  .demo-main{padding:20px 16px}
+}
+@media (max-width:560px){
+  .demo-row{grid-template-columns:1fr}
+  .status{grid-row:auto;grid-column:1;justify-self:start}
+  .demo-actions .btn{flex:1 1 100%}
+  .demo-sample-tag{display:none}
 }
 
 /* How it works */
@@ -400,6 +506,7 @@ footer p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
       <span class="brand-sub">For furniture and antique dealers</span>
     </a>
     <nav class="nav" aria-label="Page sections">
+      <a class="hide-mobile" href="#demo">Demo preview</a>
       <a class="hide-mobile" href="#how">How it works</a>
       <a class="hide-mobile" href="#included">What is included</a>
       <a class="hide-mobile" href="#faq">Questions</a>
@@ -510,29 +617,140 @@ footer p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
       <div class="section-head">
         <p class="eyebrow">Sound familiar?</p>
         <h2 id="pains-heading">The quiet ways a good piece <em>loses its buyer</em></h2>
-        <p>None of this is about working harder. It is about enquiries, listings and the website each needing attention at the exact moment you are with a customer on the shop floor.</p>
+        <p>You did not open a shop to chase an inbox. But with one-off pieces, timing is the sale. The buyer who asks today is measuring a room, planning a move or comparing you with one other dealer. These are the five places that sale quietly slips away, and what DealerDesk + Care does about each one.</p>
       </div>
       <div class="pain-list">
         <article class="pain">
           <div class="pain-num" aria-hidden="true">01</div>
           <h3>Enquiries answered late</h3>
-          <p>A buyer asks about a piece in the morning and hears back the next day. By then they have found something similar elsewhere, or simply lost the moment.</p>
+          <div class="pain-body">
+            <p class="pain-cost">A buyer finds the sideboard at night and asks if it is still available. You are serving customers, out on a delivery or closed for the day, so the reply goes out tomorrow. By then they have bought something similar, spent the budget elsewhere or simply gone quiet. <strong>The piece is still in your shop. The buyer is not.</strong></p>
+            <p class="pain-fix"><span class="pain-fix-label">With DealerDesk + Care</span>Every enquiry lands in one inbox, tied to the piece asked about, and a fast first reply is drafted from your own listing and policies. Anything about price, condition or delivery waits for your approval before it is sent.</p>
+          </div>
         </article>
         <article class="pain">
           <div class="pain-num" aria-hidden="true">02</div>
           <h3>The same questions, all day</h3>
-          <p>Price, dimensions, condition, delivery. The answers already sit in your listings and policies, yet each enquiry still needs the same careful reply typed out again.</p>
+          <div class="pain-body">
+            <p class="pain-cost">Price, dimensions, condition, delivery. The answers already sit in your listings and your delivery policy, yet each enquiry still needs the same careful reply typed out again, between customers, after closing, on your day off. Rushed replies miss a detail, and the back and forth starts all over again.</p>
+            <p class="pain-fix"><span class="pain-fix-label">With DealerDesk + Care</span>Routine replies are drafted for you from your listings, delivery areas and returns policy, in your tone. You check and approve the sensitive parts instead of writing every message from a blank screen.</p>
+          </div>
         </article>
         <article class="pain">
           <div class="pain-num" aria-hidden="true">03</div>
-          <h3>Sold pieces still listed</h3>
-          <p>A piece sells in the shop on Saturday and stays listed online for weeks. New enquiries arrive for something you no longer have, and trust takes the knock.</p>
+          <h3>Follow-up forgotten when the shop is busy</h3>
+          <div class="pain-body">
+            <p class="pain-cost">A buyer is keen on Monday but needs to measure the room or check with a partner. You mean to chase it, then deliveries, a buying trip and the weekend rush take over. A week later the enquiry is buried in email or messages, and the buyer has cooled on a piece they nearly bought.</p>
+            <p class="pain-fix"><span class="pain-fix-label">With DealerDesk + Care</span>Quiet enquiries get a polite follow-up on day 1, day 3 and day 7, so nobody has to remember. It stops the moment the customer replies, places a hold or buys.</p>
+          </div>
         </article>
         <article class="pain">
           <div class="pain-num" aria-hidden="true">04</div>
-          <h3>Nobody looks after the website</h3>
-          <p>Updates wait, forms go unchecked, small edits pile up. There is no one whose job it is, until something breaks at the worst possible time.</p>
+          <h3>Sold pieces still listed</h3>
+          <div class="pain-body">
+            <p class="pain-cost">A piece sells on the shop floor on Saturday and stays listed online for weeks. New enquiries arrive for something you no longer have. You spend time apologising, the buyer is disappointed, and every other listing on your site starts to look less trustworthy.</p>
+            <p class="pain-fix"><span class="pain-fix-label">With DealerDesk + Care</span>Hold and sold status is kept current the same day on your own website, so enquiries stop on pieces that have gone. Updates for marketplaces such as Chairish and 1stDibs are prepared for you as a ready listing pack. Automatic sync is not promised, because those marketplaces do not offer a public way to sync listings automatically.</p>
+          </div>
         </article>
+        <article class="pain">
+          <div class="pain-num" aria-hidden="true">05</div>
+          <h3>Nobody looks after the website</h3>
+          <div class="pain-body">
+            <p class="pain-cost">Updates wait. Opening hours and delivery pages go out of date. Small edits pile up because there is no one whose job it is. Worst of all, a contact form can quietly break, so enquiries never reach you and you never know they were sent.</p>
+            <p class="pain-fix"><span class="pain-fix-label">With DealerDesk + Care</span>Your website is looked after monthly: updates tested safely first, backups, security and uptime checks, form checks and small edits, all summed up in a one-page report with your enquiry numbers.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo preview -->
+  <section class="block demo" id="demo" aria-labelledby="demo-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">See DealerDesk</p>
+        <h2 id="demo-heading">One desk for every enquiry, <em>hold and sold piece</em></h2>
+        <p>This is a sample preview of the DealerDesk enquiry and hold inbox, with sample pieces and sample buyers. It shows how each enquiry stays tied to the piece it is about, and where it stands, at a glance.</p>
+      </div>
+
+      <div class="demo-frame" aria-label="Sample preview of the DealerDesk enquiry and hold inbox, using sample data">
+        <div class="demo-bar" aria-hidden="true">
+          <span class="demo-dots"><span></span><span></span><span></span></span>
+          <span class="demo-url">dealerdesk.insightweave.net</span>
+          <span class="demo-sample-tag">Sample preview</span>
+        </div>
+        <div class="demo-body">
+          <div class="demo-side">
+            <div class="demo-side-brand">DealerDesk<small>By InsightWeave</small></div>
+            <ul class="demo-nav" aria-hidden="true">
+              <li>Dashboard</li>
+              <li class="active">Enquiries <span class="count">5</span></li>
+              <li>Holds <span class="count">1</span></li>
+              <li>Sold pieces</li>
+              <li>Website care</li>
+            </ul>
+            <p class="demo-side-note">Sample dealer view. Names, pieces and messages here are sample data, not a real client.</p>
+          </div>
+          <div class="demo-main">
+            <div class="demo-main-head">
+              <div>
+                <h3>Enquiries and holds</h3>
+                <p>What needs your eye today, in the order it needs it.</p>
+              </div>
+              <span class="pill">Sample data</span>
+            </div>
+            <ul class="demo-list">
+              <li class="demo-row">
+                <div>
+                  <div class="demo-piece">1960s teak sideboard</div>
+                  <div class="demo-meta">Website enquiry, this morning</div>
+                </div>
+                <span class="status status-new">New enquiry</span>
+                <p class="demo-detail"><strong>Buyer:</strong> &ldquo;Is this still available, and can you deliver to Austin?&rdquo; A first reply is being drafted from the listing and your delivery policy.</p>
+              </li>
+              <li class="demo-row">
+                <div>
+                  <div class="demo-piece">Oak dresser</div>
+                  <div class="demo-meta">Email enquiry, yesterday</div>
+                </div>
+                <span class="status status-approval">Reply ready for approval</span>
+                <p class="demo-detail">Draft reply covers dimensions and condition from the listing. <strong>Waiting for your approval</strong> on the delivery charge before anything is sent.</p>
+              </li>
+              <li class="demo-row">
+                <div>
+                  <div class="demo-piece">Brass arc floor lamp, 1970s</div>
+                  <div class="demo-meta">Hold placed after a shop visit</div>
+                </div>
+                <span class="status status-hold">Hold 48 hours</span>
+                <p class="demo-detail">Buyer is measuring the room. The piece shows as on hold on your website until the hold ends, so other buyers see its true status.</p>
+              </li>
+              <li class="demo-row">
+                <div>
+                  <div class="demo-piece">Sterling silver tea service, four pieces</div>
+                  <div class="demo-meta">Website enquiry, three days ago</div>
+                </div>
+                <span class="status">Follow-up day 3</span>
+                <p class="demo-detail">No reply since the first message, so a polite follow-up is scheduled for today. It stops as soon as the buyer replies, holds or buys.</p>
+              </li>
+              <li class="demo-row">
+                <div>
+                  <div class="demo-piece">Walnut bookcase</div>
+                  <div class="demo-meta">Sold in the shop on Saturday</div>
+                </div>
+                <span class="status status-sold">Sold and listing updated</span>
+                <p class="demo-detail">Marked sold the same day and updated on your website, so new enquiries stop. The marketplace listing pack is ready for Chairish and 1stDibs.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-foot">
+        <p class="demo-caption"><strong>Sample preview, sample data.</strong> This is not a real client screenshot or result. Open the live demo to try it yourself: add a piece, open an enquiry, place a hold and mark a piece sold.</p>
+        <div class="demo-actions">
+          <a class="btn btn-primary" href="https://dealerdesk.insightweave.net" target="_blank" rel="noopener">Open the live demo</a>
+          <a class="btn btn-secondary" href="mailto:mayowa@insightweave.net?subject=DealerDesk%20%2B%20Care%20-%2015%20minute%20call&amp;body=Hello%20Mayowa%2C%0A%0AI%20run%20an%20independent%20furniture%20%2F%20antique%20shop%20and%20would%20like%20to%20book%20a%2015%20minute%20call%20about%20DealerDesk%20%2B%20Care.%0A%0AMy%20shop%3A%0AMy%20website%3A%0ATimes%20that%20suit%20me%3A%0A%0AThank%20you.">Book a 15 minute call</a>
+        </div>
       </div>
     </div>
   </section>
@@ -746,6 +964,7 @@ footer p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
       <p>By InsightWeave Technologies Limited. Understand. Build. Grow.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
+      <a href="#demo">Demo preview</a>
       <a href="#how">How it works</a>
       <a href="#included">What is included</a>
       <a href="#faq">Questions</a>
